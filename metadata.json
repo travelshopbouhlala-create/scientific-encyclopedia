@@ -1,0 +1,6 @@
+{
+  "name": "موسوعة بوحلالة العلمية | بوابتك إلى المعرفة",
+  "description": "منصة وموسوعة علمية متخصصة. توفر محتوى أكاديمي وتطبيقات طبية وعلمية.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

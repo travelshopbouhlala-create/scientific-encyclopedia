@@ -1,0 +1,1084 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- Google Fonts: Cairo -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap' rel='stylesheet'/>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src='https://cdn.tailwindcss.com'/>
+  <script>
+    //<![CDATA[
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#0a3a6b',
+              secondary: '#0ea5e9',
+              dark: '#071f3a'
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+    //]]>
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src='https://unpkg.com/lucide@latest'/>
+
+  <style>
+    body { font-family: &#39;Cairo&#39;, sans-serif; direction: rtl; text-align: right; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #0a3a6b; border-radius: 9999px; }
+    html.dark ::-webkit-scrollbar-track { background: #1e293b; }
+    html.dark ::-webkit-scrollbar-thumb { background: #0ea5e9; }
+  </style>
+
+  <b:skin><![CDATA[
+    /* CSS إضافية الخاصة ببلوجر توضع هنا */
+  ]]></b:skin>
+</head>
+<body class='bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300'>
+
+  <div class='flex min-h-screen'>
+    
+    <!-- Sidebar / Menu -->
+    <aside class='fixed top-0 bottom-0 right-0 z-50 w-64 bg-brand-primary text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out transform translate-x-full lg:translate-x-0' id='mobile-sidebar'>
+      <div class='flex flex-col items-center justify-center p-6 border-b border-brand-dark/50 bg-brand-dark/20 relative w-full'>
+        <div class='w-full text-right'>
+          <h1 class='text-xl font-bold text-white mb-1 tracking-tight'><data:blog.title/></h1>
+          <p class='text-xs text-brand-secondary/90'>موسوعة بوحلالة العلمية</p>
+        </div>
+        <button class='absolute left-4 top-6 lg:hidden text-slate-300 hover:text-white bg-white/10 rounded-full p-1' onclick='toggleSidebar()'>
+          <i class='w-5 h-5' data-lucide='x'/>
+        </button>
+      </div>
+      
+      <div class='flex-1 overflow-y-auto py-4 custom-scrollbar'>
+        <ul class='space-y-1.5 px-3'>
+          <li class='mb-4'>
+            <button class='w-full border-none flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-white bg-gradient-to-r from-indigo-600 to-blue-500 hover:from-indigo-500 hover:to-blue-400 shadow-lg cursor-pointer' onclick='toggleZarraWidget(); document.getElementById("mobile-sidebar").classList.add("translate-x-full"); document.getElementById("sidebar-overlay").classList.add("hidden");'>
+              <i class='w-5 h-5 animate-pulse' data-lucide='bot'/>
+              <span class='font-bold text-base'>المساعدة الذكية ZARRA</span>
+            </button>
+          </li>
+          <li>
+            <a class='flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 bg-brand-secondary/20 text-brand-secondary border-r-4 border-brand-secondary shadow-inner' href='/'>
+              <i class='w-5 h-5' data-lucide='home'/><span class='font-bold'>الرئيسية</span>
+            </a>
+          </li>
+          <li>
+            <a class='flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6 cursor-pointer' onclick='toggleIslamiyatModal()'>
+              <i class='w-5 h-5' data-lucide='book-open'/><span class='font-medium'>إسلاميات</span>
+            </a>
+          </li>
+          <li>
+            <a class='flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6 cursor-pointer' onclick='toggleHigherStudiesModal()'>
+              <i class='w-5 h-5' data-lucide='graduation-cap'/><span class='font-medium'>الدراسات العليا</span>
+            </a>
+          </li>
+          <li><a class='flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6' href='/search/label/المكتبة الرقمية'><i class='w-5 h-5' data-lucide='monitor'/><span class='font-medium'>المكتبة الرقمية</span></a></li>
+          <li><a class='flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6' href='/search/label/الجامعات'><i class='w-5 h-5' data-lucide='graduation-cap'/><span class='font-medium'>الجامعات</span></a></li>
+          <li><a class='flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6' href='/search/label/تطبيقات الطب'><i class='w-5 h-5' data-lucide='stethoscope'/><span class='font-medium'>تطبيقات الطب</span></a></li>
+        </ul>
+      </div>
+      
+      <div class='p-5 bg-brand-dark flex flex-col items-center justify-center text-center border-t border-white/10'>
+         <p class='text-xs text-slate-400 font-medium'>طُورّت لمساعدة الطلاب © 2026</p>
+      </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class='fixed inset-0 bg-black/50 z-40 hidden backdrop-blur-sm lg:hidden' id='sidebar-overlay' onclick='toggleSidebar()'/>
+
+    <!-- Main Content Area -->
+    <div class='flex-1 flex flex-col w-full lg:mr-64 relative transition-all duration-300 ease-in-out'>
+      
+      <!-- Header -->
+      <header class='sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm'>
+        <div class='flex items-center justify-between px-4 py-3 lg:px-8 max-w-7xl mx-auto'>
+           
+           <div class='flex items-center gap-4 w-full md:w-auto'>
+             <button class='p-2 lg:hidden text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors' onclick='toggleSidebar()'>
+               <i class='w-6 h-6' data-lucide='menu'/>
+             </button>
+
+             <div class='relative w-full md:w-96 hidden md:block'>
+                <form action='/search' class='w-full' method='get'>
+                   <input class='w-full bg-slate-100 dark:bg-slate-800/50 text-slate-900 dark:text-white border border-transparent dark:border-slate-700/50 rounded-full py-2.5 pr-12 pl-4 focus:ring-2 focus:ring-brand-secondary outline-none transition-all duration-300 shadow-inner' name='q' placeholder='ابحث في الموسوعة (مقالات، تخصصات...)' type='text'/>
+                   <i class='absolute right-4 top-2.5 text-slate-400 w-5 h-5' data-lucide='search'/>
+                </form>
+             </div>
+           </div>
+           
+           <button class='p-2.5 text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-all duration-300 hover:rotate-12' onclick='toggleDarkMode()'>
+             <i class='w-5 h-5 dark-icon hidden' data-lucide='sun'/>
+             <i class='w-5 h-5 light-icon' data-lucide='moon'/>
+           </button>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class='flex-1 p-4 md:p-8 space-y-16 max-w-7xl mx-auto w-full'>
+        
+        <!-- Homepage Exclusive Content -->
+        <b:if cond='data:view.isHomepage'>
+          
+          <!-- Welcome Dashboard -->
+          <div class='flex flex-col items-center justify-center text-center space-y-4 py-6'>
+              <h1 class='text-2xl md:text-3xl font-extrabold text-brand-primary dark:text-brand-secondary mb-2 mt-4'>
+                 موسوعة بوحلالة العلمية <span class='text-slate-400 font-light mx-2'>|</span> بوابتك إلى المعرفة
+              </h1>
+              <div class='w-20 h-20 bg-white dark:bg-slate-800 flex items-center justify-center rounded-full text-brand-primary dark:text-brand-secondary shadow-sm mb-4 border-4 border-slate-100 dark:border-slate-700'>
+                <i class='w-10 h-10' data-lucide='home'/>
+              </div>
+              <h2 class='text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white'>الرئيسية</h2>
+              <p class='text-slate-600 dark:text-slate-400 max-w-2xl text-lg leading-relaxed font-medium'>
+                مرحبا بك في موسوعة بوحلالة العلمية، منصتك الشاملة للمصادر الأكاديمية والروابط الموثوقة لمختلف التخصصات.
+              </p>
+              
+              <div class='mt-8 bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm w-full max-w-3xl hover:border-brand-primary/30 dark:hover:border-brand-secondary/30 transition-all duration-300 hover:shadow-xl group'>
+                 <h3 class='text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors'>اختر تخصصاً من القائمة الجانبية</h3>
+                 <p class='text-slate-500 dark:text-slate-400 text-sm leading-relaxed'>تصفح مجموعة واسعة من المصادر الأكاديمية والروابط الموثوقة المرتبة بدقة لتسهيل رحلتك التعليمية المتميزة.</p>
+              </div>
+          </div>
+
+          <!-- Hero Section -->
+          <section class='relative overflow-hidden bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 p-8 lg:p-12 transition-colors duration-300 mb-12'>
+            <div class='absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-secondary via-transparent to-transparent pointer-events-none'/>
+            <div class='relative flex flex-col-reverse lg:flex-row items-center gap-12 text-right'>
+              <div class='w-full lg:w-1/2 space-y-6'>
+                <div class='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-secondary/10 border border-brand-secondary/20 text-brand-primary dark:text-brand-secondary text-sm font-semibold mb-2 shadow-sm'>
+                  <i class='w-4 h-4' data-lucide='book-open'/> بوابتك إلى المعرفة
+                </div>
+                <h2 class='text-4xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-[1.3]'>
+                  موسوعة <span class='text-brand-secondary'>بوحلالة</span><br class='hidden lg:block'/> العلمية
+                </h2>
+                <p class='text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg'>
+                  منصة علمية عربية متخصصة توفر أهم المصادر، الأبحاث، والمقالات في الطب، الصيدلة، التكنولوجيا، والعلوم الحديثة في مكان واحد.
+                </p>
+                <div class='pt-4 flex flex-wrap gap-4'>
+                   <a class='flex items-center gap-2 bg-brand-primary hover:bg-brand-primary/90 dark:bg-brand-secondary dark:hover:bg-brand-secondary/90 dark:text-slate-900 text-white px-8 py-3.5 rounded-xl font-bold transition-transform hover:-translate-y-1 shadow-lg' href='#main-content'>ابدأ التعلم الآن <i class='w-4 h-4' data-lucide='arrow-left'/></a>
+                </div>
+              </div>
+              <div class='w-full lg:w-1/2 flex justify-center lg:justify-end'>
+                <div class='relative'>
+                   <div class='absolute inset-0 bg-brand-secondary blur-[80px] opacity-20 rounded-full'/>
+                   <img alt='Science and knowledge' class='relative rounded-3xl shadow-2xl object-cover w-full max-w-[500px] h-[350px] lg:h-[400px] border-[6px] border-white dark:border-slate-700' src='https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&amp;fit=crop&amp;q=80&amp;w=600&amp;h=450'/>
+                   <a class='absolute -bottom-6 -right-6 lg:-left-6 lg:right-auto bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl flex items-center gap-4 border border-slate-100 dark:border-slate-700 hover:-translate-y-1 hover:shadow-2xl transition-all cursor-pointer max-w-xs' href='https://app.answerthis.io/%E2%80%A2' rel='noreferrer' target='_blank'>
+                      <div class='bg-brand-secondary/20 p-3 rounded-xl text-brand-secondary shrink-0'>
+                         <i class='w-6 h-6' data-lucide='monitor'/>
+                      </div>
+                      <div>
+                         <p class='text-sm text-slate-700 dark:text-slate-300 font-bold leading-snug'>كنز أكثر من 200مليون ورقة بحثية علمية لأساتذة وللمعلمين والمعلمات وللطلاب الدراسات العليا</p>
+                      </div>
+                   </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Specialties -->
+          <section class='space-y-8 mb-16'>
+            <div class='flex flex-col md:flex-row md:items-center gap-4 mb-8'>
+              <h3 class='text-2xl font-bold text-slate-900 dark:text-white relative inline-block'>
+                التخصصات العلمية
+                <span class='absolute -bottom-2 right-0 w-1/2 h-1 bg-brand-secondary rounded-full'/>
+              </h3>
+              <div class='flex-1 h-px bg-slate-200 dark:bg-slate-800 hidden md:block'/>
+            </div>
+            
+            <div class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+              <a class='group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden' href='/search/label/الطب'>
+                <div class='absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity'/>
+                <div class='w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10'>
+                  <i class='w-7 h-7' data-lucide='stethoscope'/>
+                </div>
+                <h4 class='text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10'>الطب</h4>
+                <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10'>مقالات وأبحاث طبية موثوقة لمختلف التخصصات السريرية.</p>
+                <div class='absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity'/>
+              </a>
+              <a class='group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden' href='/search/label/الصيدلة'>
+                <div class='absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity'/>
+                <div class='w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10'>
+                  <i class='w-7 h-7' data-lucide='pill'/>
+                </div>
+                <h4 class='text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10'>الصيدلة</h4>
+                <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10'>دليلك الشامل للأدوية والتركيبات الصيدلانية الحديثة.</p>
+                <div class='absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity'/>
+              </a>
+              <a class='group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden' href='/search/label/التكنولوجيا'>
+                <div class='absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity'/>
+                <div class='w-14 h-14 bg-indigo-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10'>
+                  <i class='w-7 h-7' data-lucide='monitor'/>
+                </div>
+                <h4 class='text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10'>التكنولوجيا</h4>
+                <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10'>آخر التطورات التقنية وحلول الأنظمة الذكية والبرمجيات.</p>
+                <div class='absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity'/>
+              </a>
+              <a class='group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden' href='/search/label/الهندسة'>
+                <div class='absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity'/>
+                <div class='w-14 h-14 bg-amber-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10'>
+                  <i class='w-7 h-7' data-lucide='hard-hat'/>
+                </div>
+                <h4 class='text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10'>الهندسة</h4>
+                <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10'>المراجع الهندسية، التصميمات المعمارية والإنشائية.</p>
+                <div class='absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity'/>
+              </a>
+              <a class='group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden' href='/search/label/الذكاء الاصطناعي'>
+                <div class='absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity'/>
+                <div class='w-14 h-14 bg-purple-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10'>
+                  <i class='w-7 h-7' data-lucide='brain-circuit'/>
+                </div>
+                <h4 class='text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10'>الذكاء الاصطناعي</h4>
+                <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10'>خوارزميات التعلم الآلي وتطبيقات الذكاء الحديثة المتنوعة.</p>
+                <div class='absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity'/>
+              </a>
+              <a class='group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden' href='/search/label/الرياضيات'>
+                <div class='absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity'/>
+                <div class='w-14 h-14 bg-rose-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10'>
+                  <i class='w-7 h-7' data-lucide='calculator'/>
+                </div>
+                <h4 class='text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10'>الرياضيات</h4>
+                <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10'>نظريات رياضية ومعادلات متقدمة مشروحة بلغة مبسطة.</p>
+                <div class='absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity'/>
+              </a>
+            </div>
+          </section>
+
+        </b:if>
+
+        <!-- Dynamic Post Content via Blogger -->
+        <b:section class='main-content space-y-8' id='main-content' showaddelement='yes'>
+          <b:widget id='Blog1' locked='true' title='Articles du blog' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+              <b:widget-setting name='showAuthor'>false</b:widget-setting>
+              <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+              <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+              <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+              <b:widget-setting name='timestampLabel'/>
+              <b:widget-setting name='reactionsLabel'/>
+              <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+              <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showLocation'>true</b:widget-setting>
+              <b:widget-setting name='postLabelsLabel'/>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+              <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+              <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+              <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+              <b:widget-setting name='showReactions'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='top'>
+              <b:if cond='data:view.isMultipleItems'>
+                <div class='flex flex-col md:flex-row md:items-center gap-4 mb-8'>
+                  <h3 class='text-2xl font-bold text-slate-900 dark:text-white relative inline-block'>
+                    أحدث المقالات المضافة
+                    <span class='absolute -bottom-2 right-0 w-1/3 h-1 bg-brand-secondary rounded-full'/>
+                  </h3>
+                  <div class='flex-1 h-px bg-slate-200 dark:bg-slate-800 hidden md:block'/>
+                </div>
+                
+                <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
+                  <b:loop values='data:posts' var='post'>
+                    <!-- Post Card identical to React App -->
+                    <article class='group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 flex flex-col'>
+                      <div class='relative h-56 overflow-hidden'>
+                        <div class='absolute inset-0 bg-brand-primary/20 group-hover:bg-transparent transition-colors z-10 mix-blend-multiply'/>
+                        <b:if cond='data:post.firstImageUrl'>
+                           <img class='w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700' expr:alt='data:post.title' expr:src='data:post.firstImageUrl'/>
+                        <b:else/>
+                           <img alt='Mousuoa Cover' class='w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700' src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;q=80&amp;w=600'/>
+                        </b:if>
+                        <div class='absolute top-4 right-4 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur text-brand-primary dark:text-brand-secondary px-4 py-1.5 rounded-full text-xs font-bold shadow-lg'>
+                          <b:if cond='data:post.labels'>
+                             <data:post.labels.first.name/>
+                          <b:else/>
+                             عام
+                          </b:if>
+                        </div>
+                      </div>
+                      
+                      <div class='p-6 flex-1 flex flex-col bg-white dark:bg-slate-800 relative z-20 -mt-4 rounded-t-3xl border-t border-slate-100 dark:border-slate-700'>
+                        <h4 class='text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-secondary transition-colors leading-snug'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </h4>
+                        <p class='text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1 mb-5'>
+                          <data:post.snippet/>
+                        </p>
+                        
+                        <div class='flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700/50 pt-5 mt-auto'>
+                          <div class='flex items-center gap-1.5'>
+                            <i class='w-3.5 h-3.5 text-brand-secondary' data-lucide='calendar'/>
+                            <span class='font-medium'><data:post.dateHeader/></span>
+                          </div>
+                          <a class='flex items-center gap-1.5 text-brand-primary dark:text-brand-secondary font-bold hover:gap-2.5 transition-all outline-none' expr:href='data:post.url'>
+                            اقرأ المزيد
+                            <i class='w-3.5 h-3.5 stroke-[2.5]' data-lucide='arrow-left'/>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </b:loop>
+                </div>
+                
+                <!-- Pagination -->
+                <div class='mt-12 mb-8 flex justify-center gap-4 font-bold text-slate-600 dark:text-slate-300'>
+                   <b:include name='nextprev'/>
+                </div>
+              </b:if>
+
+              <!-- Single Post View -->
+              <b:if cond='data:view.isPost'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 md:p-10 mb-8'>
+                    <h1 class='text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-6 leading-relaxed'><data:post.title/></h1>
+                    <div class='flex items-center gap-4 text-sm text-slate-500 mb-8 pb-8 border-b border-slate-100 dark:border-slate-700'>
+                       <div class='flex items-center gap-1.5'>
+                         <i class='w-4 h-4 text-brand-secondary' data-lucide='calendar'/>
+                         <data:post.dateHeader/>
+                       </div>
+                    </div>
+                    <div class='prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 text-lg leading-loose'>
+                      <data:post.body/>
+                    </div>
+                  </article>
+                </b:loop>
+              </b:if>
+            </b:includable>
+            <b:includable id='aboutPostAuthor'>
+              <div class='author-name'>
+                <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+                  <span><data:post.author.name/></span>
+                </a>
+              </div>
+              <div><span class='author-desc'><data:post.author.aboutMe/></span></div>
+            </b:includable>
+            <b:includable id='addComments'>
+              <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+                <b:message name='messages.postAComment'/>
+              </a>
+            </b:includable>
+            <b:includable id='commentAuthorAvatar'>
+              <div class='avatar-image-container'>
+                <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+              </div>
+            </b:includable>
+            <!-- (Further inclusions omitted for brevity here) -->
+          </b:widget>
+        </b:section>
+        
+      </main>
+      
+      <!-- Footer -->
+      <footer class='bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10 mt-auto'>
+        <div class='px-4 lg:px-8 mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6'>
+          
+          <div class='text-center md:text-right'>
+            <h2 class='text-2xl font-bold text-brand-primary dark:text-white mb-2 tracking-tight'>موسوعة بوحلالة العلمية</h2>
+            <p class='text-sm text-slate-500 dark:text-slate-400 w-full max-w-md'>
+              منصة علمية عربية متخصصة في الطب، الصيدلة، التكنولوجيا، والعلوم الحديثة. بوابتك الدائمة نحو المعرفة الموثوقة.
+            </p>
+          </div>
+          
+          <div class='flex flex-col items-center gap-3'>
+            <div class='flex gap-4 mb-2'>
+              <a class='text-slate-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors font-semibold text-sm' href='#'>سياسة الخصوصية</a>
+              <a class='text-slate-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors font-semibold text-sm' href='#'>اتصل بنا</a>
+            </div>
+            <div class='text-center md:text-left text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-6 py-3 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm'>
+              تم التصميم بواسطة <span class='text-brand-primary dark:text-brand-secondary font-black tracking-wide ml-1'>BOUHLALA - M</span>
+            </div>
+          </div>
+          
+        </div>
+      </footer>
+      
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <!-- Islamiyat Modal -->
+  <div class='fixed inset-0 z-[100] hidden items-center justify-center p-4' id='islamiyat-modal'>
+    <div class='absolute inset-0 bg-slate-900/60 backdrop-blur-sm' onclick='toggleIslamiyatModal()'/>
+    <div class='relative bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] border border-slate-200 dark:border-slate-800'>
+      <div class='flex flex-col items-center justify-center p-6 border-b border-slate-200 dark:border-slate-800 relative'>
+        <div class='flex items-center gap-3 text-brand-primary dark:text-brand-secondary'>
+           <h2 class='text-3xl font-bold'>إسلاميات</h2>
+           <span class='text-3xl'>🕌</span>
+        </div>
+        <button class='absolute left-6 top-6 p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors rounded-full border-none bg-transparent cursor-pointer' onclick='toggleIslamiyatModal()'>
+          <i class='w-6 h-6' data-lucide='x'/>
+        </button>
+      </div>
+
+      <div class='flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar text-right' dir='rtl'>
+        <section class='bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800'>
+          <h3 class='text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3'>
+            <i class='text-brand-secondary w-5 h-5' data-lucide='graduation-cap'/>
+            الجامعات والمعاهد الإسلامية التي تُدرِّس علوم القرآن الكريم والسنة النبوية
+          </h3>
+          <button class='group flex items-center justify-between w-full p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-secondary dark:hover:border-brand-secondary transition-colors text-right cursor-pointer' onclick='openUniversitiesModal()'>
+            <span class='font-bold text-brand-primary dark:text-brand-secondary group-hover:text-brand-secondary dark:group-hover:text-cyan-400'>تصفح قائمة الجامعات والمنح الدراسية</span>
+            <i class='text-slate-400 group-hover:text-brand-secondary group-hover:-translate-x-1 transition-all w-4 h-4' data-lucide='arrow-left'/>
+          </button>
+        </section>
+
+        <section>
+          <div class='flex items-center gap-2 mb-4 border-b border-slate-100 dark:border-slate-800 pb-2'>
+            <i class='text-slate-700 dark:text-slate-300 w-5 h-5' data-lucide='book-open'/>
+            <h3 class='text-xl font-bold text-brand-primary dark:text-brand-secondary'>القرآن الكريم</h3>
+          </div>
+          <ul class='space-y-4 pr-2'>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://quran.com/' rel='noreferrer' target='_blank'>Quran.com - تلاوة وترجمة</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://surahquran.com/' rel='noreferrer' target='_blank'>SurahQuran.com - المصحف الإلكتروني</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='http://tanzil.net/' rel='noreferrer' target='_blank'>Tanzil.net - تنزيل القرآن</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <div class='flex items-center gap-2 mb-4 border-b border-slate-100 dark:border-slate-800 pb-2'>
+            <span class='text-2xl'>🌸</span>
+            <h3 class='text-xl font-bold text-brand-primary dark:text-brand-secondary'>السنة النبوية</h3>
+          </div>
+          <ul class='space-y-4 pr-2'>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://sunnah.com/' rel='noreferrer' target='_blank'>Sunnah.com - كتب الحديث</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://dorar.net/' rel='noreferrer' target='_blank'>دورار - موسوعة الأحاديث</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='http://hadithcollection.com/' rel='noreferrer' target='_blank'>HadithCollection.com</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <div class='flex items-center gap-2 mb-4 border-b border-slate-100 dark:border-slate-800 pb-2'>
+             <i class='text-slate-700 dark:text-slate-300 w-5 h-5' data-lucide='scale'/>
+             <h3 class='text-xl font-bold text-brand-primary dark:text-brand-secondary'>الشريعة الإسلامية</h3>
+          </div>
+          <ul class='space-y-4 pr-2'>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://islamqa.info/' rel='noreferrer' target='_blank'>الإسلام سؤال وجواب</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://binbaz.org.sa/' rel='noreferrer' target='_blank'>موقع الشيخ ابن باز</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://alifta.gov.sa/' rel='noreferrer' target='_blank'>اللجنة الدائمة للبحوث العلمية والإفتاء</a></li>
+            <li><a class='text-brand-secondary hover:text-brand-primary dark:hover:text-cyan-400 font-medium hover:underline transition-colors block' href='https://islamweb.net/' rel='noreferrer' target='_blank'>إسلام ويب</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class='p-6 border-t border-slate-200 dark:border-slate-800 flex flex-col items-center gap-4 bg-slate-50 dark:bg-slate-800/50 w-full'>
+        <p class='text-sm font-semibold text-slate-600 dark:text-slate-400'>تم تصميم هذا التطبيق من طرف BOUHLALA - M</p>
+        <button class='px-8 py-3 bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-bold rounded-xl transition-colors shadow-md w-full max-w-[280px] border-none cursor-pointer' onclick='toggleIslamiyatModal()'>
+          العودة إلى القائمة الرئيسية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universities Modal -->
+  <div class='fixed inset-0 z-[110] hidden items-center justify-center p-4' id='universities-modal'>
+    <div class='absolute inset-0 bg-slate-900/60 backdrop-blur-sm' onclick='closeUniversitiesModal()'/>
+    <div class='relative bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-slate-200 dark:border-slate-800'>
+      <div class='flex flex-col items-center justify-center p-6 border-b border-slate-200 dark:border-slate-800 relative bg-brand-primary/5 dark:bg-slate-800/50'>
+        <button class='absolute right-6 top-6 p-2 text-slate-500 hover:text-brand-primary dark:hover:text-brand-secondary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full flex items-center gap-2 font-bold bg-transparent border-none cursor-pointer' onclick='backToIslamiyatFromUniversities()'>
+          <i class='w-5 h-5' data-lucide='arrow-right'/> العودة
+        </button>
+
+        <button class='absolute left-6 top-6 p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors rounded-full bg-transparent border-none cursor-pointer' onclick='closeUniversitiesModal()'>
+          <i class='w-6 h-6' data-lucide='x'/>
+        </button>
+        
+        <i class='text-brand-secondary w-12 h-12 mb-3 mt-4' data-lucide='graduation-cap'/>
+        <h2 class='text-xl md:text-2xl font-bold text-center text-brand-primary dark:text-brand-secondary leading-snug px-8'>
+          بعض أشهر الجامعات والمعاهد الإسلامية التي تُدرِّس علوم القرآن الكريم والسنة النبوية، وتُعد من المؤسسات المعروفة عالميًا في الدراسات الشرعية
+        </h2>
+      </div>
+
+      <div class='flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar text-right' dir='rtl'>
+        <div class='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://azhar.edu.eg/' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                جامعة الأزهر <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>من أقدم وأشهر الجامعات الإسلامية في العالم، وتضم كليات متخصصة في: القرآن وعلومه، الحديث الشريف وعلومه، الشريعة الإسلامية، الدعوة الإسلامية.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://iu.edu.sa/' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                الجامعة الإسلامية بالمدينة المنورة <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>تشتهر بتدريس: السنة النبوية وعلوم الحديث، التفسير وعلوم القرآن، العقيدة والشريعة، وتوفر منحًا للطلاب الدوليين.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://uqu.edu.sa/' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                جامعة أم القرى <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>تضم كلية الدعوة وأصول الدين، وأقسامًا متخصصة في: القراءات، التفسير، السنة وعلومها.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://quran-unv.edu.sd/' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                جامعة القرآن الكريم والعلوم الإسلامية <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>جامعة متخصصة في علوم القرآن والسنة واللغة العربية والشريعة الإسلامية.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://www.qu.edu.qa/ar/sharia' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                جامعة قطر – كلية الشريعة <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>توفر برامج: بكالوريوس في القرآن والسنة، ماجستير في التفسير وعلوم القرآن، السنة وعلوم الحديث.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://www.qu.edu.sa/' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                جامعة القصيم <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>تضم برامج متقدمة في: السنة وعلومها، القرآن وعلومه، الدراسات الشرعية.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='http://www.iium.edu.my/' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                الجامعة الإسلامية العالمية بماليزيا <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>جامعة حديثة تجمع بين العلوم الشرعية والعلوم المعاصرة، وتستقبل طلابًا من مختلف الدول.</p>
+            </a>
+            <a class='group p-5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-brand-secondary transition-all hover:bg-white shadow-sm block' href='https://www.google.com/search?q=جامعة+منهاج+النبوة' rel='noreferrer' target='_blank'>
+              <h3 class='text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between group-hover:text-brand-secondary transition-colors'>
+                جامعة منهاج النبوة <i class='w-4 h-4 text-slate-400 rotate-45' data-lucide='arrow-left'/>
+              </h3>
+              <p class='text-sm text-slate-600 dark:text-slate-400 leading-relaxed'>جامعة تهتم بدراسة القرآن والسنة وفق المنهج الشرعي، وتوفر الدراسة عن بُعد أيضًا.</p>
+            </a>
+        </div>
+
+        <div class='h-px bg-slate-200 dark:bg-slate-800 w-full my-8'/>
+
+        <div>
+           <h3 class='text-xl font-bold text-brand-primary dark:text-brand-secondary mb-6 flex items-center gap-2'>
+             <i class='w-6 h-6' data-lucide='globe'/> روابط إضافية مفيدة لطلبة العلم
+           </h3>
+           <div class='grid grid-cols-1 md:grid-cols-2 gap-6'>
+              <div class='bg-emerald-50 dark:bg-emerald-900/10 p-5 rounded-2xl border border-emerald-100 dark:border-emerald-800/30'>
+                 <h4 class='font-bold text-emerald-800 dark:text-emerald-400 mb-4 border-b border-emerald-200 dark:border-emerald-800 pb-2'>جامعات ومعاهد للدراسة عن بُعد</h4>
+                 <ul class='space-y-3'>
+                   <li><a class='flex items-center gap-2 text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors text-slate-700 dark:text-slate-300' href='https://www.kiu.org/' rel='noreferrer' target='_blank'><i class='w-3.5 h-3.5 text-emerald-500' data-lucide='arrow-left'/> جامعة المعرفة العالمية</a></li>
+                   <li><a class='flex items-center gap-2 text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors text-slate-700 dark:text-slate-300' href='https://www.zadacademy.com/' rel='noreferrer' target='_blank'><i class='w-3.5 h-3.5 text-emerald-500' data-lucide='arrow-left'/> أكاديمية زاد (برنامج علمي)</a></li>
+                   <li><a class='flex items-center gap-2 text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors text-slate-700 dark:text-slate-300' href='https://www.mediu.edu.my/' rel='noreferrer' target='_blank'><i class='w-3.5 h-3.5 text-emerald-500' data-lucide='arrow-left'/> جامعة المدينة العالمية</a></li>
+                 </ul>
+              </div>
+
+              <div class='bg-blue-50 dark:bg-blue-900/10 p-5 rounded-2xl border border-blue-100 dark:border-blue-800/30'>
+                 <h4 class='font-bold text-blue-800 dark:text-blue-400 mb-4 border-b border-blue-200 dark:border-blue-800 pb-2'>المنح والجامعات المجانية</h4>
+                 <ul class='space-y-3'>
+                   <li><a class='flex items-center gap-2 text-sm font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-slate-700 dark:text-slate-300' href='https://www.google.com/search?q=أفضل+الجامعات+المجانية+للبكالوريوس+في+الشريعة+الإسلامية' rel='noreferrer' target='_blank'><i class='w-3.5 h-3.5 text-blue-500' data-lucide='arrow-left'/> أفضل الجامعات المجانية لدراسة الشريعة</a></li>
+                   <li><a class='flex items-center gap-2 text-sm font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-slate-700 dark:text-slate-300' href='https://www.google.com/search?q=منح+دراسية+مجانبة+ممولة+بالكامل+لدراسة+الشريعة+في+السعودية+أو+الدول+العربية' rel='noreferrer' target='_blank'><i class='w-3.5 h-3.5 text-blue-500' data-lucide='arrow-left'/> جامعات توفر منحًا كاملة</a></li>
+                 </ul>
+              </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Higher Studies Modal -->
+  <div class='fixed inset-0 z-[100] hidden items-center justify-center p-4' id='higher-studies-modal'>
+    <div class='absolute inset-0 bg-slate-900/60 backdrop-blur-sm' onclick='toggleHigherStudiesModal()'/>
+    <div class='relative bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl shadow-2xl p-6 lg:p-8 m-4 max-h-[90vh] overflow-y-auto'>
+      <button class='absolute top-4 left-4 p-2 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors flex items-center justify-center' onclick='toggleHigherStudiesModal()'>
+        <i class='w-6 h-6' data-lucide='x'/>
+      </button>
+      <div class='flex items-center gap-4 mb-6 pt-2'>
+        <div class='bg-blue-100 dark:bg-blue-900/30 p-3 rounded-2xl text-blue-600 dark:text-blue-400'>
+          <i class='w-8 h-8' data-lucide='stethoscope'/>
+        </div>
+        <div>
+          <h2 class='text-2xl font-bold text-slate-900 dark:text-white mb-1'>كل تخصصات الطب البشري</h2>
+          <p class='text-sm text-slate-500'>تخصصات الطب والعلوم الصحية</p>
+        </div>
+      </div>
+      <div class='grid grid-cols-1 md:grid-cols-2 gap-4'>
+        <button class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between w-full text-right cursor-pointer' onclick='openGeneralMedicineModal()'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>1</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص الطب البشري (Medicine)</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </button>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص طب الأسنان'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>2</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص طب الأسنان (Dentistry)</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص الصيدلة'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>3</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص الصيدلة (Pharmacy)</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص التمريض'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>4</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص التمريض (Nursing)</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص العلوم الطبية التطبيقية'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>5</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص العلوم الطبية التطبيقية</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص الطب البيطري'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>6</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص الطب البيطري</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص العلاج الطبيعي'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>7</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص العلاج الطبيعي</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+        <a class='group p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-800 transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-md flex items-center justify-between' href='/search/label/تخصص التصوير الطبي والأشعة'>
+          <div class='flex items-center gap-3'>
+             <div class='w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm shrink-0'>8</div>
+             <h3 class='font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>تخصص التصوير الطبي والأشعة</h3>
+          </div>
+          <i class='w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors' data-lucide='chevron-left'/>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Medicine Modal -->
+  <div class='fixed inset-0 z-[120] hidden items-center justify-center p-4' id='general-medicine-modal'>
+    <div class='absolute inset-0 bg-slate-900/60 backdrop-blur-sm' onclick='closeGeneralMedicineModal()'/>
+    <div class='relative bg-white dark:bg-slate-900 w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh] border border-slate-200 dark:border-slate-800'>
+       <div class='flex flex-col items-center justify-center p-6 border-b border-slate-200 dark:border-slate-800 relative bg-brand-primary/5 dark:bg-slate-800/50'>
+         <button class='absolute right-6 top-6 p-2 text-slate-500 hover:text-brand-primary dark:hover:text-brand-secondary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-full flex items-center gap-2 font-bold cursor-pointer' onclick='backToHigherStudiesFromGeneral()'>
+            <i class='w-5 h-5' data-lucide='arrow-right'/> العودة
+         </button>
+         <button class='absolute left-6 top-6 p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors rounded-full cursor-pointer' onclick='closeGeneralMedicineModal()'>
+            <i class='w-6 h-6' data-lucide='x'/>
+         </button>
+         <div class='w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-4 shadow-sm'>
+            <i class='w-8 h-8' data-lucide='stethoscope'/>
+         </div>
+         <h2 class='text-xl md:text-2xl font-bold text-center text-brand-primary dark:text-brand-secondary leading-snug px-8 mb-2' dir='rtl'>
+           قائمة شاملة ومفيدة لطلاب الطب العام (Médecine Générale)
+         </h2>
+         <p class='text-sm md:text-base text-slate-600 dark:text-slate-400 text-center max-w-3xl font-medium' dir='rtl'>
+            إذا كنت طالب طب عام، فهذه من أفضل المنصات والمراجع العالمية التي ينصح بها أساتذة الطب والطلاب حول العالم، وتساعدك في الدراسة السريرية والأكاديمية والتحضير للامتحانات.
+         </p>
+       </div>
+       <div class='flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar text-right space-y-8' dir='rtl'>
+          <div class='space-y-6 max-w-4xl mx-auto w-full'>
+              <!-- 1. المراجع الطبية الأساسية -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='book-open'/> 1. المراجع الطبية الأساسية
+                </h3>
+                <div class='grid gap-4 md:grid-cols-2'>
+                   <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://www.msdmanuals.com/professional' rel='noreferrer' target='_blank'>
+                      <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>MSD Manuals Professional</h4>
+                      <p class='text-sm text-slate-600 dark:text-slate-400'>يُعد من أشهر المراجع الطبية المجانية في العالم، ويحتوي على آلاف المقالات الطبية.</p>
+                   </a>
+                   <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://www.merckmanuals.com/professional' rel='noreferrer' target='_blank'>
+                      <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>Merck Manuals Professional</h4>
+                      <p class='text-sm text-slate-600 dark:text-slate-400'>مرجع طبي موثوق يستخدمه الأطباء والطلاب منذ أكثر من قرن.</p>
+                   </a>
+                   <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition lg:col-span-2' href='https://www.amboss.com/' rel='noreferrer' target='_blank'>
+                      <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>AMBOSS</h4>
+                      <p class='text-sm text-slate-600 dark:text-slate-400'>منصة تعليمية متكاملة تجمع بين مكتبة طبية حديثة، آلاف الأسئلة، أدوات سريرية، ومراجعات للامتحانات.</p>
+                   </a>
+                   <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition lg:col-span-2' href='https://accessmedicine.mhmedical.com/' rel='noreferrer' target='_blank'>
+                      <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>AccessMedicine (McGraw Hill)</h4>
+                      <p class='text-sm text-slate-600 dark:text-slate-400'>مكتبة ضخمة تضم أشهر الكتب الطبية العالمية وتوفر حالات سريرية وفيديوهات تعليمية.</p>
+                   </a>
+                </div>
+              </div>
+
+              <!-- 2. أهم الكتب الطبية -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='book-open'/> 2. أهم الكتب الطبية
+                </h3>
+                  <div class='grid gap-3 md:grid-cols-2'>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 mb-2'>الطب الباطني</h4>
+                        <div class='flex flex-col gap-2 flex-1 justify-end' dir='ltr'>
+                           <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://accessmedicine.mhmedical.com/Book.aspx?bookid=3095' rel='noreferrer' target='_blank'>Harrison's Principles of Internal Medicine</a>
+                           <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://www.intl.elsevierhealth.com/davidsons-principles-and-practice-of-medicine-9780702083471.html' rel='noreferrer' target='_blank'>Davidson's Principles and Practice of Medicine</a>
+                        </div>
+                     </div>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 mb-2'>علم وظائف الأعضاء</h4>
+                        <div class='flex flex-col gap-2 flex-1 justify-end' dir='ltr'>
+                          <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://www.us.elsevierhealth.com/guyton-and-hall-textbook-of-medical-physiology-9780323597128.html' rel='noreferrer' target='_blank'>Guyton and Hall Textbook of Medical Physiology</a>
+                        </div>
+                     </div>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 mb-2'>علم الأمراض</h4>
+                        <div class='flex flex-col gap-2 flex-1 justify-end' dir='ltr'>
+                          <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://www.us.elsevierhealth.com/robbins-and-cotran-pathologic-basis-of-disease-9780323531139.html' rel='noreferrer' target='_blank'>Robbins and Cotran Pathologic Basis of Disease</a>
+                        </div>
+                     </div>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 mb-2'>التشريح</h4>
+                        <div class='flex flex-col gap-2 flex-1 justify-end' dir='ltr'>
+                          <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://www.us.elsevierhealth.com/grays-anatomy-for-students-9780323393041.html' rel='noreferrer' target='_blank'>Gray's Anatomy for Students</a>
+                          <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://www.us.elsevierhealth.com/netter-atlas-of-human-anatomy-classic-regional-approach-9780323680424.html' rel='noreferrer' target='_blank'>Netter Atlas of Human Anatomy</a>
+                        </div>
+                     </div>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 md:col-span-2 flex flex-col'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 mb-2'>علم الأدوية</h4>
+                        <div class='flex flex-col gap-2 flex-1 justify-end' dir='ltr'>
+                          <a class='text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline transition w-fit' href='https://accessmedicine.mhmedical.com/Book.aspx?bookid=2988' rel='noreferrer' target='_blank'>Katzung Basic and Clinical Pharmacology</a>
+                        </div>
+                     </div>
+                  </div>
+              </div>
+
+              <!-- 3. منصات الفيديو التعليمية -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='monitor'/> 3. منصات الفيديو التعليمية
+                </h3>
+                  <div class='grid gap-3 md:grid-cols-2'>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://www.osmosis.org/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>Osmosis</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>فيديوهات ورسوم توضيحية مبسطة تساعد على فهم الأمراض والفيزيولوجيا.</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://www.lecturio.com/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>Lecturio Medical Education</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>دروس ومحاضرات واختبارات للطلاب.</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://onlinemeded.org/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>OnlineMedEd</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>ممتاز للمرحلة السريرية والتدريب السريري ومراجعة معلوماتك.</p>
+                     </a>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 mb-1'>قنوات يوتيوب موصى بها</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400' dir='ltr'>Ninja Nerd, Osmosis, Strong Medicine, Armando Hasudungan, MedCram</p>
+                     </div>
+                  </div>
+              </div>
+
+              <!-- 4. قواعد البيانات الطبية والبحث العلمي -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='globe'/> 4. قواعد البيانات الطبية والبحث العلمي
+                </h3>
+                  <div class='grid gap-3 md:grid-cols-2'>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://pubmed.ncbi.nlm.nih.gov/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>PubMed</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>أكبر قاعدة بيانات للأبحاث الطبية الحيوية في العالم.</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://www.cochranelibrary.com/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>Cochrane Library</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>مصدر للمراجعات المنهجية المبنية على الدليل.</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://scholar.google.com/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>Google Scholar</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>للبحث عن الدراسات والأبحاث العلمية.</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition' href='https://clinicaltrials.gov/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400 mb-1'>ClinicalTrials.gov</h4>
+                        <p class='text-sm text-slate-600 dark:text-slate-400'>قاعدة بيانات التجارب السريرية العالمية.</p>
+                     </a>
+                  </div>
+              </div>
+
+              <!-- 5. تطبيقات مفيدة لطلاب الطب -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='monitor'/> 5. تطبيقات مفيدة لطلاب الطب
+                </h3>
+                  <div class='grid gap-3 md:grid-cols-2 lg:grid-cols-4'>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition text-center' href='https://apps.ankiweb.net/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400'>Anki</h4>
+                        <p class='text-xs mt-1 text-slate-600 dark:text-slate-400'>المراجعة المتباعدة</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition text-center' href='https://3d4medical.com/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400'>Complete Anatomy</h4>
+                        <p class='text-xs mt-1 text-slate-600 dark:text-slate-400'>تشريح ثلاثي الأبعاد</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition text-center' href='https://www.mdcalc.com/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400'>MDCalc</h4>
+                        <p class='text-xs mt-1 text-slate-600 dark:text-slate-400'>حاسبات سريرية</p>
+                     </a>
+                     <a class='block p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition text-center' href='https://www.medscape.com/' rel='noreferrer' target='_blank'>
+                        <h4 class='font-bold text-blue-600 dark:text-blue-400'>Medscape</h4>
+                        <p class='text-xs mt-1 text-slate-600 dark:text-slate-400'>أخبار وأدوية</p>
+                     </a>
+                  </div>
+              </div>
+
+              <!-- 6. أفضل الجامعات لدراسة الطب -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='graduation-cap'/> 6. أفضل الجامعات لدراسة الطب
+                </h3>
+                  <div class='grid gap-2'>
+                     <a class='p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center gap-3' href='https://hms.harvard.edu/' rel='noreferrer' target='_blank'>
+                         <div class='w-2 h-2 bg-blue-500 rounded-full shrink-0'/> <span class='font-semibold text-slate-800 dark:text-slate-200' dir='ltr'>Harvard Medical School</span>
+                     </a>
+                     <a class='p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center gap-3' href='https://www.hopkinsmedicine.org/som' rel='noreferrer' target='_blank'>
+                         <div class='w-2 h-2 bg-blue-500 rounded-full shrink-0'/> <span class='font-semibold text-slate-800 dark:text-slate-200' dir='ltr'>Johns Hopkins University School of Medicine</span>
+                     </a>
+                     <a class='p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center gap-3' href='https://med.stanford.edu/' rel='noreferrer' target='_blank'>
+                         <div class='w-2 h-2 bg-blue-500 rounded-full shrink-0'/> <span class='font-semibold text-slate-800 dark:text-slate-200' dir='ltr'>Stanford School of Medicine</span>
+                     </a>
+                     <a class='p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center gap-3' href='https://www.medsci.ox.ac.uk/' rel='noreferrer' target='_blank'>
+                         <div class='w-2 h-2 bg-blue-500 rounded-full shrink-0'/> <span class='font-semibold text-slate-800 dark:text-slate-200' dir='ltr'>University of Oxford Medical Sciences Division</span>
+                     </a>
+                  </div>
+              </div>
+
+              <!-- 7. خطة دراسة مقترحة لطالب الطب -->
+              <div class='bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-100 dark:border-slate-700'>
+                <h3 class='text-xl font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2'>
+                  <i class='w-5 h-5 text-blue-500' data-lucide='graduation-cap'/> 7. خطة دراسة مقترحة لطالب الطب
+                </h3>
+                  <div class='grid gap-4 md:grid-cols-3'>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-700 pb-2 mb-2'>السنة الأولى والثانية</h4>
+                        <ul class='text-sm text-slate-600 dark:text-slate-400 space-y-1 list-disc list-inside'>
+                           <li>التشريح (Gray's + Netter)</li>
+                           <li>الفيزيولوجيا (Guyton)</li>
+                           <li>الكيمياء الحيوية</li>
+                           <li>Anki يومياً</li>
+                        </ul>
+                     </div>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-700 pb-2 mb-2'>السنوات السريرية</h4>
+                        <ul class='text-sm text-slate-600 dark:text-slate-400 space-y-1 list-disc list-inside' dir='ltr'>
+                           <li class='text-right'>Harrison</li>
+                           <li class='text-right'>Davidson</li>
+                           <li class='text-right'>AMBOSS</li>
+                           <li class='text-right'>MSD Manuals</li>
+                           <li class='text-right'>الحالات السريرية</li>
+                        </ul>
+                     </div>
+                     <div class='p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700'>
+                        <h4 class='font-bold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-700 pb-2 mb-2'>الامتياز والتدريب</h4>
+                        <ul class='text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc list-inside'>
+                           <li>قراءة الإرشادات السريرية الحديثة</li>
+                           <li>متابعة PubMed</li>
+                           <li>تعلم الطب المبني على الدليل (Evidence-Based Medicine)</li>
+                        </ul>
+                     </div>
+                  </div>
+              </div>
+
+              <!-- الخلاصة -->
+              <div class='p-6 bg-blue-50 dark:bg-blue-900/10 rounded-2xl border border-blue-100 dark:border-blue-900/30 text-center'>
+                 <h3 class='text-xl font-bold text-blue-700 dark:text-blue-400 mb-3'>الخلاصة</h3>
+                 <p class='text-slate-700 dark:text-slate-300 font-medium leading-relaxed max-w-2xl mx-auto'>
+                    إذا كنت ستختار 5 مصادر فقط، فاجعلها: <br/> <strong class='text-blue-600 dark:text-blue-300' dir='ltr'>AMBOSS, MSD Manuals, Harrison's Principles of Internal Medicine, PubMed, Anki.</strong><br/> هذه المجموعة وحدها كافية لبناء أساس علمي قوي ومواكبة أحدث المعارف الطبية.
+                 </p>
+              </div>
+          </div>
+       </div>
+       <div class='p-4 lg:p-6 border-t border-slate-200 dark:border-slate-800 flex justify-center bg-slate-50 dark:bg-slate-800/50 w-full shrink-0'>
+         <button class='px-10 py-3 bg-brand-primary dark:bg-brand-secondary text-white font-bold rounded-xl transition-transform hover:-translate-y-1 shadow-lg cursor-pointer w-full md:w-auto border-transparent' onclick='closeGeneralMedicineModal()'>
+           إغلاق القائمة
+         </button>
+       </div>
+    </div>
+  </div>
+
+  <!-- Zarra Floating Widget -->
+  <div class='fixed bottom-[90px] right-5 w-[calc(100%-40px)] sm:w-[420px] h-[600px] max-h-[80vh] bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl z-[10000] border border-slate-200 dark:border-slate-800 flex flex-col hidden transition-all duration-300' id='zarra-popup' dir='rtl'>
+    <div class='bg-gradient-to-r from-blue-600 to-indigo-600 p-4 flex justify-between items-center text-white shadow-md relative z-10 shrink-0'>
+      <div class='flex items-center gap-3'>
+        <div class='bg-white/20 p-2 rounded-full backdrop-blur-md'>
+          <i class='w-6 h-6' data-lucide='bot'/>
+        </div>
+        <div>
+          <h3 class='font-bold text-lg leading-none m-0'>ZARRA</h3>
+          <p class='text-xs text-blue-100 font-medium m-0 mt-1'>المساعدة الذكية</p>
+        </div>
+      </div>
+      <button class='w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors text-white border-none cursor-pointer bg-transparent' onclick='toggleZarraWidget()'>
+        <i class='w-5 h-5' data-lucide='x'/>
+      </button>
+    </div>
+    <div class='flex-1 w-full bg-slate-50 dark:bg-slate-950 relative'>
+      <iframe allow='microphone' class='w-full h-full border-none m-0 p-0' src='https://ais-pre-utdvmjli6hqzjdvfg77wuz-15366765534.europe-west2.run.app/widget' title='زارا - المساعدة الذكية'/>
+    </div>
+  </div>
+
+  <!-- Zarra Floating Button Removed -->
+
+  <!-- Scripts -->
+  <script>
+    //<![CDATA[
+    lucide.createIcons();
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('mobile-sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar.classList.contains('translate-x-full')) {
+        sidebar.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+    
+    function toggleIslamiyatModal() {
+      const modal = document.getElementById('islamiyat-modal');
+      const sidebar = document.getElementById('mobile-sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (sidebar && !sidebar.classList.contains('translate-x-full')) {
+           sidebar.classList.add('translate-x-full');
+           overlay.classList.add('hidden');
+        }
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openUniversitiesModal() {
+      document.getElementById('islamiyat-modal').classList.add('hidden');
+      document.getElementById('islamiyat-modal').classList.remove('flex');
+      const modal = document.getElementById('universities-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUniversitiesModal() {
+      const modal = document.getElementById('universities-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function backToIslamiyatFromUniversities() {
+      closeUniversitiesModal();
+      document.getElementById('islamiyat-modal').classList.remove('hidden');
+      document.getElementById('islamiyat-modal').classList.add('flex');
+    }
+    
+    function toggleHigherStudiesModal() {
+      const modal = document.getElementById('higher-studies-modal');
+      const sidebar = document.getElementById('mobile-sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (sidebar && !sidebar.classList.contains('translate-x-full')) {
+           sidebar.classList.add('translate-x-full');
+           overlay.classList.add('hidden');
+        }
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+    
+    function openGeneralMedicineModal() {
+      document.getElementById('higher-studies-modal').classList.add('hidden');
+      document.getElementById('higher-studies-modal').classList.remove('flex');
+      const modal = document.getElementById('general-medicine-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGeneralMedicineModal() {
+      const modal = document.getElementById('general-medicine-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function backToHigherStudiesFromGeneral() {
+      closeGeneralMedicineModal();
+      document.getElementById('higher-studies-modal').classList.remove('hidden');
+      document.getElementById('higher-studies-modal').classList.add('flex');
+    }
+    
+    function toggleZarraWidget() {
+      const popup = document.getElementById('zarra-popup');
+      if (popup.classList.contains('hidden')) {
+        popup.classList.remove('hidden');
+        localStorage.setItem('zarra-widget-open', 'true');
+      } else {
+        popup.classList.add('hidden');
+        localStorage.setItem('zarra-widget-open', 'false');
+      }
+    }
+    
+    // Initialize Zarra widget state
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedState = localStorage.getItem('zarra-widget-open');
+      if (savedState === 'true') {
+        const popup = document.getElementById('zarra-popup');
+        if (popup) popup.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.data === 'close-zarra') {
+         const popup = document.getElementById('zarra-popup');
+         if (popup && (!popup.classList.contains('hidden'))) {
+             popup.classList.add('hidden');
+             localStorage.setItem('zarra-widget-open', 'false');
+         }
+      }
+    });
+    
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const isDark = html.classList.contains('dark');
+      if (isDark) {
+        html.classList.remove('dark');
+        localStorage.theme = 'light';
+        document.querySelectorAll('.dark-icon').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.light-icon').forEach(el => el.classList.remove('hidden'));
+      } else {
+        html.classList.add('dark');
+        localStorage.theme = 'dark';
+        document.querySelectorAll('.dark-icon').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.light-icon').forEach(el => el.classList.add('hidden'));
+      }
+    }
+    
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+      window.addEventListener('DOMContentLoaded', () => {
+         document.querySelectorAll('.dark-icon').forEach(el => el.classList.remove('hidden'));
+         document.querySelectorAll('.light-icon').forEach(el => el.classList.add('hidden'));
+      });
+    } else {
+      document.documentElement.classList.remove('dark');
+      window.addEventListener('DOMContentLoaded', () => {
+         document.querySelectorAll('.dark-icon').forEach(el => el.classList.add('hidden'));
+         document.querySelectorAll('.light-icon').forEach(el => el.classList.remove('hidden'));
+      });
+    }
+    //]]>
+  </script>
+</body>
+</html>
